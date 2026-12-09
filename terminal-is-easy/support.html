@@ -63,7 +63,33 @@
 
     <details class="faq">
       <summary>Why do I have to type the password every time?</summary>
-      <p>For your safety, passwords are never stored. You type it when you connect; <b>Reconnect</b> reuses it for the same session screen. Login with SSH keys is planned.</p>
+      <p>For your safety, passwords are never stored. You type it when you connect, and <b>Reconnect</b> reuses it for that session. To skip passwords altogether, log in with an SSH key (below).</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I log in with an SSH key?</summary>
+      <ol>
+        <li>Open <b>Settings</b> (gear on Hosts) › <b>SSH Keys</b> › <b>+</b> › <b>Create New Key</b>.</li>
+        <li>Open the key and tap <b>Copy Install Command</b>.</li>
+        <li>Connect to the server with your password, paste the command and press Return.</li>
+        <li>Edit the host, set <b>Log In With</b> to <b>SSH Key</b> and choose the key.</li>
+      </ol>
+      <p>You can also <b>Import Key</b> (paste or pick <code>~/.ssh/id_ed25519</code>; passphrases are supported). Only Ed25519 keys work: RSA keys use an older signature that current OpenSSH servers refuse. Private keys stay in this device's Keychain and are never synced.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Can I have several sessions open?</summary>
+      <p>Yes. Each connection opens in a tab. Tap <b>+</b> in the tab bar for another host, or <b>‹ Hosts</b> to go back to your list — sessions keep running, and a bar at the bottom of Hosts takes you back.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I copy files to or from the server?</summary>
+      <p>In a connected session, open the <b>…</b> menu › <b>Files</b>. Tap a file to download and preview it (use the share button to save it), or use <b>… › Upload Files…</b>. Swipe left to rename or delete.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I open a web dashboard that runs on my server?</summary>
+      <p>Edit the host and add a <b>Port Forward</b>, for example <code>8123 → localhost:8123</code> for Home Assistant. Connect, then open <b>… › Port Forwards › Open in Browser</b>. Forwards only work while the session is connected and the app is open.</p>
     </details>
 
     <details class="faq">
@@ -97,7 +123,8 @@
       <ul>
         <li>Passwords are case-sensitive — retype it carefully.</li>
         <li>Recent Raspberry Pi OS versions have no default <code>pi</code> user: use the username you created during setup.</li>
-        <li>The server may only allow SSH keys (<code>PasswordAuthentication no</code> in <code>/etc/ssh/sshd_config</code>).</li>
+        <li>The server may only allow SSH keys (<code>PasswordAuthentication no</code> in <code>/etc/ssh/sshd_config</code>) — use an SSH key instead.</li>
+        <li>Using a key (“Key Not Accepted”)? The public key must be in <code>~/.ssh/authorized_keys</code> for that user, with <code>chmod 700 ~/.ssh</code> and <code>chmod 600 ~/.ssh/authorized_keys</code>.</li>
         <li>After several wrong attempts, tools like fail2ban can block your device for a while.</li>
       </ul>
     </details>
@@ -120,8 +147,13 @@
     </details>
 
     <details class="faq">
+      <summary>How do I sync hosts between my iPhone and iPad?</summary>
+      <p>On each device, open <b>Settings</b> and turn on <b>Sync Hosts with iCloud</b>, using the same Apple Account. Passwords and private keys are never synced — set up a key on each device.</p>
+    </details>
+
+    <details class="faq">
       <summary>How do I delete all my data?</summary>
-      <p>Delete the app from your device. That removes your saved hosts and trusted fingerprints.</p>
+      <p>Delete the app from your device. That removes your saved hosts, SSH keys and trusted fingerprints. If you used iCloud sync, first turn it off on all devices, or delete the hosts in the app so the deletion syncs.</p>
     </details>
   </main>
 
