@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Terminal is Easy</title>
+  <meta name="description" content="Help and answers for Terminal is Easy, the SSH terminal for iPhone and iPad.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="">Terminal is Easy</a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>Support</h1>
+    <p class="meta">Need a hand? Start with the answers below. The app also has a built-in Help with screenshots: tap <b>?</b> on the Hosts screen.</p>
+
+    <div class="callout">
+      <strong>Contact</strong><br>
+      Found a bug or have an idea? <a href="https://github.com/marioborgesbe/apps/issues/new?title=Terminal%20is%20Easy%3A%20">Open a support request</a> (free GitHub account required).
+      Please include your device (iPhone or iPad), iOS version and the app version (shown at the bottom of the app's Help).
+      If a connection failed, open <b>Technical Details</b> on the error screen, tap <b>Copy Details</b> and paste them in — remove any addresses you'd rather not share.
+    </div>
+
+    <h2>Getting started</h2>
+
+    <details class="faq">
+      <summary>How do I add a server or Raspberry Pi?</summary>
+      <p>On <b>Hosts</b>, tap <b>Add Host</b> (+). Enter the address (a name like <code>raspberrypi.local</code> or an IP like <code>192.168.1.20</code>), the username, and the port (22 unless your server uses another one). The display name is optional. Tap <b>Save</b>.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I turn on SSH on a Raspberry Pi?</summary>
+      <p>Raspberry Pi OS ships with SSH off. Either enable SSH in Raspberry Pi Imager's OS customisation settings (Services tab) when you install, or on a running Pi run <code>sudo raspi-config</code> and choose Interface Options › SSH › Yes. Run <code>hostname -I</code> on the Pi to see its IP address.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I set up SSH on Ubuntu or Debian?</summary>
+      <p>Run <code>sudo apt install openssh-server</code>, then <code>sudo systemctl enable --now ssh</code>. If the ufw firewall is on, also run <code>sudo ufw allow ssh</code>.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I edit or delete a host?</summary>
+      <p>Tap <b>Edit</b> on a host's details, swipe right on it in the list, or press and hold it and choose <b>Edit</b>. To delete, swipe left, use the press-and-hold menu, or tap <b>Delete Host</b> at the bottom of the Edit form.</p>
+    </details>
+
+    <h2>Connecting</h2>
+
+    <details class="faq">
+      <summary>What is the “Verify Server” screen?</summary>
+      <p>On the first connection to a server, the app shows its fingerprint — a code that identifies that server. Compare it with the output of <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> on the server, then tap <b>Trust and Connect</b>. If the fingerprint ever changes later, the app refuses to connect and explains why.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Why do I have to type the password every time?</summary>
+      <p>For your safety, passwords are never stored. You type it when you connect; <b>Reconnect</b> reuses it for the same session screen. Login with SSH keys is planned.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I connect when I'm away from home?</summary>
+      <p>Addresses like <code>192.168.x.x</code> and names ending in <code>.local</code> only work on the same network. The safest way to reach your server from elsewhere is a private VPN such as Tailscale on both the server and your device. Avoid opening port 22 on your router to the internet.</p>
+    </details>
+
+    <details class="faq">
+      <summary>My session ends when I switch apps.</summary>
+      <p>iOS stops network connections for apps in the background. Run long jobs inside <code>tmux</code> on the server (<code>tmux new -s main</code>) and pick up where you left off with <code>tmux attach -t main</code> after reconnecting.</p>
+    </details>
+
+    <h2>Troubleshooting</h2>
+
+    <details class="faq">
+      <summary>“Connection Refused”</summary>
+      <p>The server answered, but SSH isn't accepting connections on that port. Check it's running with <code>sudo systemctl status ssh</code>, turn SSH on (Raspberry Pi: <code>sudo raspi-config</code>), and check the host's port.</p>
+    </details>
+
+    <details class="faq">
+      <summary>“Connection Timed Out” or “Server Unreachable”</summary>
+      <ol>
+        <li>Make sure the server is on and your device is on the same Wi-Fi (or your VPN is on).</li>
+        <li>Check <b>Settings › Privacy &amp; Security › Local Network › Terminal is Easy</b> is on — it's needed for servers at home.</li>
+        <li>A firewall may be blocking SSH: <code>sudo ufw allow ssh</code>.</li>
+      </ol>
+    </details>
+
+    <details class="faq">
+      <summary>“Login Failed”</summary>
+      <ul>
+        <li>Passwords are case-sensitive — retype it carefully.</li>
+        <li>Recent Raspberry Pi OS versions have no default <code>pi</code> user: use the username you created during setup.</li>
+        <li>The server may only allow SSH keys (<code>PasswordAuthentication no</code> in <code>/etc/ssh/sshd_config</code>).</li>
+        <li>After several wrong attempts, tools like fail2ban can block your device for a while.</li>
+      </ul>
+    </details>
+
+    <details class="faq">
+      <summary>“Server Not Found”</summary>
+      <p>Check the address for typos. Names ending in <code>.local</code> only work on the same Wi-Fi as the server — try its IP address instead (<code>hostname -I</code> on the server).</p>
+    </details>
+
+    <details class="faq">
+      <summary>“Server Identity Changed”</summary>
+      <p>The server's fingerprint no longer matches the one you trusted. That's expected after reinstalling the server's operating system — but if you didn't, someone could be intercepting the connection. Check the fingerprint on the server; if you know why it changed, tap <b>Remove Saved Key…</b> on the error screen and connect again.</p>
+    </details>
+
+    <h2>Privacy</h2>
+
+    <details class="faq">
+      <summary>Does the app collect my data?</summary>
+      <p>No. There's no account, no analytics and no tracking. Your hosts stay on your device and passwords are never saved. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </details>
+
+    <details class="faq">
+      <summary>How do I delete all my data?</summary>
+      <p>Delete the app from your device. That removes your saved hosts and trusted fingerprints.</p>
+    </details>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© 2026 Mario Oliveira Borges Filho</span>
+      <span><a href="./">Home</a><a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
